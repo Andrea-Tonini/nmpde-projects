@@ -41,3 +41,24 @@
 *.app
 
 /*build*/
+
+# CMake files if configured in the source directory
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+/compile_commands.json
+
+# Generated executable if copied or built in the repository root
+/cardiac_mesh
+
+# Generated mesh and visualization data (keep source scripts such as .geo)
+*.vtk
+*.vtu
+*.pvtu
+*.pvd
+*.msh
+*.mesh
+*.xdmf
+*.xmf
+*.h5
+*.hdf5

@@ -18,7 +18,8 @@ $ cd build
 $ cmake ..
 $ make
 ```
-The executable will be created into `build`, and can be executed through
+The executable will be created in `build`. From `build`, run
 ```bash
-$ ./executable-name
+$ ./cardiac_mesh
 ```
+This writes `cardiac_mesh.vtk` in the current directory.
