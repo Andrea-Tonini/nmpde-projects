@@ -39,7 +39,9 @@ public:
   static constexpr unsigned int dim = 3;
 
   // Constructor.
-  CardiacMechanics(const unsigned int &N_el_, const unsigned int &r_) : N_el(N_el_), r(r_){}
+  CardiacMechanics(const unsigned int &N_el_, const unsigned int &r_, const std::function<double(const Point<dim> &)> &h_) 
+  : 
+  N_el(N_el_), r(r_), h(h_){}
 
   // Initialization.
   void
@@ -66,6 +68,8 @@ protected:
   // Polynomial degree.
   const unsigned int r;
 
+  const std::function<double(const Point<dim>)> h;
+
   // Triangulation (mesh definition).
   Triangulation<dim> mesh;
 
@@ -82,13 +86,16 @@ protected:
   SparsityPattern sparsity_pattern;
 
   //System matrix
-  SparseMatrix<double> system_matrix;
+  SparseMatrix<double> jacobian;
 
   //System rhs
   Vector<double> system_rhs;
 
   //System solution
   Vector<double> solution;
+
+  //Delta D (solution of the Jacobian system)
+  Vector<double> displacement_correction;
 };
 
 #endif
