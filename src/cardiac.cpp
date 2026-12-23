@@ -183,8 +183,8 @@ void CardiacMechanics::assemble(){
             F += displacement_gradients[q];
 
 
-            Tensor<4, dim> A;
-            Tensor<2, dim> P;
+            Tensor<4, dim> A = CardiacMechanics::A(F);
+            Tensor<2, dim> P = CardiacMechanics::P(F);
 
     
           /*
@@ -215,6 +215,24 @@ void CardiacMechanics::assemble(){
 
 void CardiacMechanics::solve(){
 
+  const unsigned int max_it = 25;
+  const double tol = 1.e-10;
+  solution = 0.0;
+
+  for(unsigned k = 0; k < max_it; ++k){
+    assemble();
+
+    const double residual = system_rhs.l2_norm();
+
+    if(residual <= tol) return;
+
+    displacement_correction = 0.0;
+
+
+    //(solve linear system here : Jacobian * displacement_correction = system_rhs;
+
+    solution += displacement_correction;
+  }
 }
 
 void CardiacMechanics::output() const{
