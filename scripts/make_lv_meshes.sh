@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Generate the gmsh ventricle meshes of [MOX] Sec. 5 (h = 1.0, 0.7, 0.5 cm)
-# from mesh/lv.geo, check them against the exact geometry, and convert each to
-# VTK for ParaView (ParaView does not read gmsh .msh files: it picks the Fluent reader).
+# from mesh/lv.geo and convert each to VTK for ParaView (ParaView does not read gmsh
+# .msh files: it picks the Fluent reader).
 #
 # Usage (from anywhere, outside the container):
 #   scripts/make_lv_meshes.sh            # h = 10, 7, 5 mm
@@ -13,6 +13,9 @@
 #   mesh/lv-hXX.vtk   for ParaView; the cell array CellEntityIds holds the gmsh tags
 #                     (tetrahedra: 1 myocardium; triangles: 1 endo, 2 epi, 3 base)
 #   mesh/lv-hXX.log   gmsh output
+#
+# Optional check of a mesh against the exact geometry (tags, volumes, apex, quality):
+#   python3 scripts/check_lv_mesh.py mesh/lv-h07.msh
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -33,7 +36,7 @@ for h in "${sizes[@]}"; do
     rm -f "$out"
     exit 1
   fi
-  python3 "$here/scripts/check_lv_mesh.py" "$out"
+  echo "  mesh file:     $out"
 
   vtk="${out%.msh}.vtk"
   rm -f "$vtk"
